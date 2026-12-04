@@ -926,11 +926,11 @@ def init_app():
 # so set up the tables and the extra modules here as well.
 # if __name__ != "__main__" and os.getenv("AUTO_INIT", "true").lower() == "true":
 #     init_app()
-    try:
-        import ngos
-        ngos.register_ngo_routes(app, verify_token, get_db, notify)
-    except ImportError as e:
-        print(f"NGO routes are off ({e}).")
+    # try:
+    #     import ngos
+    #     ngos.register_ngo_routes(app, verify_token, get_db, notify)
+    # except ImportError as e:
+    #     print(f"NGO routes are off ({e}).")
 
 # ==============================
 # RUN
