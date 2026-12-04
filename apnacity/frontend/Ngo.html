@@ -773,19 +773,19 @@
             });
 
             // ---------- register NGO ----------
-            function renderRegister() {
-                const p = $("panel-register");
-                if (!me) {
-                    p.innerHTML = `<div class="box"><h2 class="section-title">Register your NGO</h2>
-                        <p>Please <a href="login.html">log in</a> or <a href="signin.html">create an account</a> first, then come back to register your organisation.</p></div>`;
-                    return;
-                }
-                if (mine && mine.ngo) {
-                    p.innerHTML = `<div class="box"><h2 class="section-title">${esc(mine.ngo.name)}</h2>
-                        <p>Status: ${statusBadge(mine.ngo.status)}</p>
-                        <p class="note">${mine.ngo.status === "verified" ? "Your NGO is verified. Use the My NGO tab." : "An admin will review your NGO. You will be able to take up complaints once it is verified."}</p></div>`;
-                    return;
-                }
+            // function renderRegister() {
+            //     const p = $("panel-register");
+            //     if (!me) {
+            //         p.innerHTML = `<div class="box"><h2 class="section-title">Register your NGO</h2>
+            //             <p>Please <a href="login.html">log in</a> or <a href="signin.html">create an account</a> first, then come back to register your organisation.</p></div>`;
+            //         return;
+            //     }
+            //     if (mine && mine.ngo) {
+            //         p.innerHTML = `<div class="box"><h2 class="section-title">${esc(mine.ngo.name)}</h2>
+            //             <p>Status: ${statusBadge(mine.ngo.status)}</p>
+            //             <p class="note">${mine.ngo.status === "verified" ? "Your NGO is verified. Use the My NGO tab." : "An admin will review your NGO. You will be able to take up complaints once it is verified."}</p></div>`;
+            //         return;
+            //     }
                 p.innerHTML = `
                 <form class="box" id="ngoForm">
                     <h2 class="section-title">Register your NGO</h2>
