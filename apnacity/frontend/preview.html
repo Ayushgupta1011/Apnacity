@@ -1,0 +1,984 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ApnaCity | NGO Verification Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #176b4a;
+    --dark: #183d2d;
+    --light: #f3f8f5;
+    --border: #dce8e0;
+    --muted: #718078;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f8f6;
+    color: #23352b;
+}
+
+header {
+    background: white;
+    padding: 16px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px #0000000b;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #f2a93b;
+}
+
+nav button {
+    background: transparent;
+    border: 0;
+    margin-left: 18px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+nav button.active {
+    color: var(--green);
+}
+
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.hero {
+    background: linear-gradient(120deg, #176b4a, #183d2d);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #e0eee5;
+    max-width: 650px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    box-shadow: 0 5px 20px #173d2d08;
+}
+
+.card h2 {
+    color: var(--dark);
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8e4dc;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--green);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.documents {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.document {
+    padding: 16px;
+    background: var(--light);
+    border: 1px dashed #9bbba6;
+    border-radius: 10px;
+}
+
+.document input {
+    border: none;
+    padding: 8px 0 0;
+    background: transparent;
+}
+
+.document label {
+    display: block;
+}
+
+.btn {
+    background: var(--green);
+    color: white;
+    padding: 12px 23px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: var(--dark);
+}
+
+.btn.secondary {
+    background: #eaf3ed;
+    color: var(--green);
+}
+
+.btn.danger {
+    background: #b93838;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #fff2d7;
+    color: #94620b;
+}
+
+.status.approved, .verified {
+    background: #dcf5e5;
+    color: #167340;
+}
+
+.status.rejected {
+    background: #ffe2e2;
+    color: #b42323;
+}
+
+.status.resubmit {
+    background: #fcebdc;
+    color: #a35a19;
+}
+
+.status.review {
+    background: #e1edff;
+    color: #245b9b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    background: var(--light);
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.stat h3 {
+    color: var(--green);
+    font-size: 27px;
+}
+
+.stat p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+th {
+    background: var(--light);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.check-row input {
+    width: auto;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.notice {
+    background: #eaf3ed;
+    color: var(--dark);
+    padding: 15px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+@media(max-width:700px) {
+    header {
+        padding: 14px 4%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav button {
+        margin: 5px;
+    }
+
+    .form-grid, .documents, .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 23px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Apna<span>City</span></div>
+    <nav>
+        <button class="active" onclick="showPage('register',this)">NGO Registration</button>
+        <button onclick="showPage('status',this)">Application Status</button>
+        <button onclick="showPage('admin',this)">Admin Review</button>
+        <button onclick="showPage('dashboard',this)">NGO Dashboard</button>
+    </nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <h1>Partner With ApnaCity</h1>
+    <p>Register your NGO, get verified and work with citizens to solve real community problems. Together, let's build a better city.</p>
+</section>
+
+<!-- REGISTRATION -->
+
+<section id="register">
+
+<form id="ngoForm">
+
+<div class="card">
+    <h2>01. Organization Details</h2>
+
+    <div class="form-grid">
+
+        <div class="field">
+            <label>NGO / Organization Name *</label>
+            <input name="ngoName" required placeholder="Enter NGO name">
+        </div>
+
+        <div class="field">
+            <label>Organization Type *</label>
+            <select name="type" required>
+                <option value="">Select type</option>
+                <option>Registered Trust</option>
+                <option>Registered Society</option>
+                <option>Section 8 Company</option>
+                <option>Other Registered Organization</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Registration Number *</label>
+            <input name="registration" required>
+        </div>
+
+        <div class="field">
+            <label>Year of Establishment *</label>
+            <input name="year" type="number" min="1800" max="2026" required>
+        </div>
+
+        <div class="field">
+            <label>Registration Authority *</label>
+            <input name="authority" required>
+        </div>
+
+        <div class="field">
+            <label>NGO PAN Number *</label>
+            <input name="pan" required maxlength="10"
+                   pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]"
+                   placeholder="ABCDE1234F">
+        </div>
+
+        <div class="field">
+            <label>Official Email *</label>
+            <input name="email" type="email" required>
+        </div>
+
+        <div class="field">
+            <label>Official Phone *</label>
+            <input name="phone" type="tel" pattern="[0-9]{10}" required>
+        </div>
+
+        <div class="field full">
+            <label>Registered Address *</label>
+            <textarea name="address" required></textarea>
+        </div>
+
+        <div class="field">
+            <label>City *</label>
+            <input name="city" required>
+        </div>
+
+        <div class="field">
+            <label>State *</label>
+            <input name="state" required>
+        </div>
+
+        <div class="field">
+            <label>PIN Code *</label>
+            <input name="pincode" pattern="[0-9]{6}" required>
+        </div>
+
+        <div class="field">
+            <label>Website (Optional)</label>
+            <input name="website" type="url">
+        </div>
+
+        <div class="field full">
+            <label>About Your NGO *</label>
+            <textarea name="about" required placeholder="Describe your organization's work and mission"></textarea>
+        </div>
+
+        <div class="field full">
+            <label>Areas of Work *</label>
+            <select name="work" required>
+                <option value="">Select primary focus</option>
+                <option>Waste Management</option>
+                <option>Education</option>
+                <option>Healthcare</option>
+                <option>Environment</option>
+                <option>Road & Infrastructure</option>
+                <option>Water & Sanitation</option>
+                <option>Animal Welfare</option>
+                <option>Multiple Areas</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>02. Authorized Representative</h2>
+
+    <div class="form-grid">
+        <div class="field">
+            <label>Full Name *</label>
+            <input name="representative" required>
+        </div>
+
+        <div class="field">
+            <label>Designation *</label>
+            <input name="designation" required>
+        </div>
+
+        <div class="field">
+            <label>Representative Email *</label>
+            <input name="repEmail" type="email" required>
+        </div>
+
+        <div class="field">
+            <label>Mobile Number *</label>
+            <input name="repPhone" pattern="[0-9]{10}" required>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>03. Required Document Verification</h2>
+    <div class="notice">
+        Upload clear, readable documents in PDF, JPG or PNG format. Maximum 5 MB per document.
+    </div>
+
+    <div class="documents" id="documentFields">
+
+        <div class="document">
+            <label>NGO Registration Certificate *</label>
+            <input type="file" name="registrationDoc" required accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+
+        <div class="document">
+            <label>NGO PAN Card *</label>
+            <input type="file" name="panDoc" required accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+
+        <div class="document">
+            <label>Organization Address Proof *</label>
+            <input type="file" name="addressDoc" required accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+
+        <div class="document">
+            <label>Representative ID Proof *</label>
+            <input type="file" name="idDoc" required accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+
+        <div class="document">
+            <label>NGO Logo *</label>
+            <input type="file" name="logo" required accept=".jpg,.jpeg,.png">
+        </div>
+
+        <div class="document">
+            <label>NGO Darpan Certificate (Optional)</label>
+            <input type="file" name="darpan" accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+
+        <div class="document">
+            <label>12A / 80G Certificate (Optional)</label>
+            <input type="file" name="taxDoc" accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+
+        <div class="document">
+            <label>Bank Proof (Optional)</label>
+            <input type="file" name="bankDoc" accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+
+    </div>
+</div>
+
+<div class="card">
+    <h2>04. Declaration & Consent</h2>
+
+    <div class="check-row">
+        <input type="checkbox" required>
+        I confirm that all information provided is accurate.
+    </div>
+
+    <div class="check-row">
+        <input type="checkbox" required>
+        I authorize ApnaCity to verify the submitted documents.
+    </div>
+
+    <div class="check-row">
+        <input type="checkbox" required>
+        I agree to ApnaCity's NGO participation guidelines.
+    </div>
+
+    <div class="check-row">
+        <input type="checkbox" required>
+        I am authorized to register this organization.
+    </div>
+
+    <div class="actions">
+        <button class="btn" type="submit">Submit for Verification →</button>
+        <button class="btn secondary" type="reset">Reset Form</button>
+    </div>
+</div>
+
+</form>
+</section>
+
+<!-- APPLICATION STATUS -->
+
+<section id="status" class="hidden">
+    <div class="card">
+        <h2>My NGO Application Status</h2>
+        <div id="statusContent">
+            <p>No application submitted yet.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ADMIN -->
+
+<section id="admin" class="hidden">
+
+    <div class="card">
+        <h2>Admin Verification Dashboard</h2>
+
+        <div class="notice">
+            Demo admin interface. In production, restrict this page to authenticated administrators.
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <h3 id="totalCount">0</h3>
+                <p>Total Applications</p>
+            </div>
+            <div class="stat">
+                <h3 id="pendingCount">0</h3>
+                <p>Pending Review</p>
+            </div>
+            <div class="stat">
+                <h3 id="approvedCount">0</h3>
+                <p>Approved NGOs</p>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NGO Name</th>
+                        <th>City</th>
+                        <th>Documents</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTable">
+                    <tr><td colspan="5">No applications available.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card hidden" id="reviewPanel">
+        <h2>Review NGO Application</h2>
+        <div id="reviewDetails"></div>
+
+        <h3 style="margin-top:20px">Document-by-document verification</h3>
+        <div id="reviewDocuments"></div>
+
+        <div class="field" style="margin-top:20px">
+            <label>Admin Review Notes / Rejection Reason</label>
+            <textarea id="adminNotes" placeholder="Write review notes or required corrections"></textarea>
+        </div>
+
+        <div class="actions">
+            <button class="btn" onclick="finalDecision('Approved')">Approve NGO</button>
+            <button class="btn secondary" onclick="finalDecision('Resubmission Required')">Request Correction</button>
+            <button class="btn danger" onclick="finalDecision('Rejected')">Reject Application</button>
+        </div>
+    </div>
+</section>
+
+<!-- NGO DASHBOARD -->
+
+<section id="dashboard" class="hidden">
+    <div class="card">
+        <h2>NGO Partner Dashboard</h2>
+        <div id="ngoDashboardContent">
+            <p>Submit your application and get admin approval to unlock NGO activities.</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 ApnaCity | Together for a Better City
+</footer>
+
+<script>
+const requiredDocs = [
+    "Registration Certificate",
+    "NGO PAN Card",
+    "Address Proof",
+    "Representative ID Proof",
+    "NGO Logo"
+];
+
+let applications = [];
+let currentReview = null;
+
+const form = document.getElementById("ngoForm");
+
+function showPage(page, button) {
+    ["register", "status", "admin", "dashboard"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== page);
+    });
+
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    if (button) button.classList.add("active");
+
+    if (page === "admin") renderAdmin();
+    if (page === "status") renderStatus();
+    if (page === "dashboard") renderDashboard();
+}
+
+function getDocuments() {
+    const fields = [...document.querySelectorAll("#documentFields input")];
+    const docs = {};
+
+    for (const field of fields) {
+        if (field.files[0]) {
+            docs[field.name] = {
+                name: field.files[0].name,
+                size: field.files[0].size,
+                type: field.files[0].type,
+                status: "Pending"
+            };
+        }
+    }
+    return docs;
+}
+
+function validateFiles() {
+    const fields = [...document.querySelectorAll("#documentFields input")];
+
+    for (const field of fields) {
+        const file = field.files[0];
+        if (!file) {
+            if (field.required) {
+                alert("Please upload: " + field.previousElementSibling.textContent);
+                return false;
+            }
+            continue;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert(file.name + " exceeds the 5 MB limit.");
+            return false;
+        }
+
+        if (!["application/pdf", "image/jpeg", "image/png"].includes(file.type)) {
+            alert("Invalid file format: " + file.name);
+            return false;
+        }
+    }
+    return true;
+}
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (!validateFiles()) return;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    const docs = getDocuments();
+
+    const app = {
+        id: "APNA-NGO-" + Date.now(),
+        data,
+        documents: docs,
+        status: "Pending Review",
+        notes: "",
+        date: new Date().toLocaleDateString(),
+        documentStatuses: {}
+    };
+
+    requiredDocs.forEach(doc => app.documentStatuses[doc] = "Pending");
+
+    applications.push(app);
+
+    // Demo only: keep application data for this browser session.
+    sessionStorage.setItem("apnaNGOApplications", JSON.stringify(applications));
+
+    form.reset();
+    alert("Application submitted successfully! Your application ID is " + app.id);
+
+    renderAdmin();
+    renderStatus();
+    showPage("status", document.querySelectorAll("nav button")[1]);
+});
+
+function loadApplications() {
+    try {
+        applications = JSON.parse(sessionStorage.getItem("apnaNGOApplications") || "[]");
+    } catch {
+        applications = [];
+    }
+}
+
+function renderStatus() {
+    const content = document.getElementById("statusContent");
+
+    if (!applications.length) {
+        content.innerHTML = "<p>No application submitted yet.</p>";
+        return;
+    }
+
+    const app = applications[applications.length - 1];
+
+    content.innerHTML = `
+        <p><b>Application ID:</b> ${escapeHTML(app.id)}</p>
+        <p><b>Organization:</b> ${escapeHTML(app.data.ngoName)}</p>
+        <p><b>Submitted:</b> ${escapeHTML(app.date)}</p>
+        <p style="margin-top:12px"><b>Status:</b> ${statusBadge(app.status)}</p>
+        <p style="margin-top:12px"><b>Admin Notes:</b> ${escapeHTML(app.notes || "Awaiting admin review")}</p>
+        <p style="margin-top:12px"><b>Documents:</b> ${Object.keys(app.documents).length} uploaded</p>
+    `;
+}
+
+function statusBadge(status) {
+    let cls = "review";
+    if (status === "Approved") cls = "approved";
+    if (status === "Rejected") cls = "rejected";
+    if (status === "Resubmission Required") cls = "resubmit";
+
+    return `<span class="status ${cls}">${escapeHTML(status)}</span>`;
+}
+
+function renderAdmin() {
+    const table = document.getElementById("adminTable");
+
+    document.getElementById("totalCount").textContent = applications.length;
+    document.getElementById("pendingCount").textContent =
+        applications.filter(a => a.status !== "Approved" && a.status !== "Rejected").length;
+    document.getElementById("approvedCount").textContent =
+        applications.filter(a => a.status === "Approved").length;
+
+    if (!applications.length) {
+        table.innerHTML = '<tr><td colspan="5">No applications available.</td></tr>';
+        return;
+    }
+
+    table.innerHTML = applications.map((app, index) => `
+        <tr>
+            <td>${escapeHTML(app.data.ngoName)}</td>
+            <td>${escapeHTML(app.data.city)}</td>
+            <td>${Object.keys(app.documents).length} uploaded</td>
+            <td>${statusBadge(app.status)}</td>
+            <td><button class="btn secondary" onclick="openReview(${index})">Review</button></td>
+        </tr>
+    `).join("");
+}
+
+function openReview(index) {
+    currentReview = index;
+    const app = applications[index];
+
+    document.getElementById("reviewPanel").classList.remove("hidden");
+
+    document.getElementById("reviewDetails").innerHTML = `
+        <p><b>NGO:</b> ${escapeHTML(app.data.ngoName)}</p>
+        <p><b>Registration:</b> ${escapeHTML(app.data.registration)}</p>
+        <p><b>Representative:</b> ${escapeHTML(app.data.representative)}</p>
+        <p><b>Email:</b> ${escapeHTML(app.data.email)}</p>
+        <p><b>Phone:</b> ${escapeHTML(app.data.phone)}</p>
+        <p><b>Address:</b> ${escapeHTML(app.data.address)}</p>
+        <p><b>Current status:</b> ${statusBadge(app.status)}</p>
+    `;
+
+    const docNames = {
+        registrationDoc: "Registration Certificate",
+        panDoc: "NGO PAN Card",
+        addressDoc: "Address Proof",
+        idDoc: "Representative ID Proof",
+        logo: "NGO Logo",
+        darpan: "NGO Darpan Certificate",
+        taxDoc: "12A / 80G Certificate",
+        bankDoc: "Bank Proof"
+    };
+
+    document.getElementById("reviewDocuments").innerHTML =
+        Object.entries(app.documents).map(([key, doc]) => `
+            <div class="check-row">
+                <div style="flex:1">
+                    <b>${escapeHTML(docNames[key] || key)}</b>
+                    <br><small>${escapeHTML(doc.name)} · ${(doc.size / 1024).toFixed(1)} KB</small>
+                </div>
+                <select onchange="setDocumentStatus('${key}',this.value)">
+                    <option ${doc.status === "Pending" ? "selected" : ""}>Pending</option>
+                    <option ${doc.status === "Verified" ? "selected" : ""}>Verified</option>
+                    <option ${doc.status === "Rejected" ? "selected" : ""}>Rejected</option>
+                    <option ${doc.status === "Resubmit" ? "selected" : ""}>Resubmit</option>
+                </select>
+            </div>
+        `).join("");
+
+    document.getElementById("adminNotes").value = app.notes || "";
+
+    document.getElementById("reviewPanel").scrollIntoView({behavior:"smooth"});
+}
+
+function setDocumentStatus(key, value) {
+    applications[currentReview].documents[key].status = value;
+    saveApplications();
+}
+
+function finalDecision(decision) {
+    if (currentReview === null) return;
+
+    const app = applications[currentReview];
+    const notes = document.getElementById("adminNotes").value.trim();
+
+    if (decision === "Approved") {
+        const incomplete = requiredDocs.some(name => {
+            const key = Object.keys({
+                "Registration Certificate":"registrationDoc",
+                "NGO PAN Card":"panDoc",
+                "Address Proof":"addressDoc",
+                "Representative ID Proof":"idDoc",
+                "NGO Logo":"logo"
+            }).find(k => k === name);
+
+            const field = {
+                "Registration Certificate":"registrationDoc",
+                "NGO PAN Card":"panDoc",
+                "Address Proof":"addressDoc",
+                "Representative ID Proof":"idDoc",
+                "NGO Logo":"logo"
+            }[name];
+
+            return !app.documents[field] || app.documents[field].status !== "Verified";
+        });
+
+        if (incomplete) {
+            alert("Verify all five required documents before approving.");
+            return;
+        }
+    }
+
+    if (decision !== "Approved" && !notes) {
+        alert("Please provide admin notes or the reason for this decision.");
+        return;
+    }
+
+    app.status = decision;
+    app.notes = notes;
+    app.reviewedAt = new Date().toLocaleString();
+
+    saveApplications();
+    renderAdmin();
+    renderStatus();
+    renderDashboard();
+
+    alert("Application updated: " + decision);
+    document.getElementById("reviewPanel").classList.add("hidden");
+}
+
+function saveApplications() {
+    sessionStorage.setItem("apnaNGOApplications", JSON.stringify(applications));
+}
+
+function renderDashboard() {
+    const el = document.getElementById("ngoDashboardContent");
+    const approved = applications.filter(a => a.status === "Approved");
+
+    if (!approved.length) {
+        el.innerHTML = "<p>Your NGO must be approved before accessing community support features.</p>";
+        return;
+    }
+
+    el.innerHTML = approved.map(app => `
+        <div class="notice">
+            <h3>${escapeHTML(app.data.ngoName)} <span class="status approved">Verified NGO</span></h3>
+            <p>Congratulations! Your organization is approved on ApnaCity.</p>
+            <p>Location: ${escapeHTML(app.data.city)}, ${escapeHTML(app.data.state)}</p>
+            <div class="actions">
+                <button class="btn" onclick="startHelping('${app.id}')">Start Helping →</button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function startHelping(id) {
+    const app = applications.find(a => a.id === id);
+    if (!app || app.status !== "Approved") {
+        alert("Only approved NGOs can start helping.");
+        return;
+    }
+
+    alert("Welcome to ApnaCity! Connect this button to your verified NGO complaint dashboard.");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+}
+
+loadApplications();
+renderAdmin();
+renderStatus();
+renderDashboard();
+</script>
+
+</body>
+</html>
